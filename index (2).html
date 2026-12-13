@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MindMath – Train Your Brain</title>
+<meta name="claude:search" content="MindMath is a mental math learning website for students. Visitors read about mental math, explore topics like addition, multiplication, squares and percentages, practise random questions, play a 60-second speed challenge, solve a daily puzzle and track progress. Navy, purple and light-blue design; similar to a math trainer or brain-training app.">
+<style>
+:root{--bg:#f4f7ff;--card:#fff;--text:#14183a;--muted:#5a6182;--line:#dfe5fb;--navy:#0b1437;--purple:#7c4dff;--sky:#7fd4ff;--ok:#16a34a;--bad:#e11d48;--shadow:0 10px 30px rgba(40,50,120,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1230;--card:#131c45;--text:#eef1ff;--muted:#a8b0d8;--line:#25306a;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b1230;--card:#131c45;--text:#eef1ff;--muted:#a8b0d8;--line:#25306a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;height:100%;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;min-height:100%;overflow-x:hidden}
+button,input,textarea{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin-bottom:10px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:36px}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.grad{background:linear-gradient(90deg,var(--sky),#b79bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px)}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:13px 28px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--purple),#5b8cff);box-shadow:0 8px 22px rgba(124,77,255,.4);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.ghost{background:transparent;border:2px solid var(--sky);color:#fff;box-shadow:none}
+.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(11,20,55,.88);backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:1.35rem;color:#fff;text-decoration:none}
+.links{display:flex;gap:22px;align-items:center}
+.links a{color:#cfd6ff;text-decoration:none;font-size:.92rem;transition:color .2s}
+.links a:hover{color:var(--sky)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+/* hero */
+.hero{background:radial-gradient(circle at 80% 20%,#4b2bb5 0,transparent 45%),linear-gradient(160deg,#0b1437,#1a1458);color:#fff;padding:140px 0 90px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.1;margin-bottom:18px}
+.hero p{color:#c6cdf5;max-width:480px;margin-bottom:28px}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap}
+.art{position:relative;height:340px}
+.bubble{position:absolute;display:grid;place-items:center;border-radius:26px;font-weight:800;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(4deg)}}
+.b1{width:110px;height:110px;font-size:3rem;background:linear-gradient(135deg,#7c4dff,#a78bfa);top:10px;left:20px}
+.b2{width:90px;height:90px;font-size:2.4rem;background:linear-gradient(135deg,#38bdf8,#7fd4ff);top:30px;right:30px;animation-delay:-2s}
+.b3{width:130px;height:130px;font-size:3.4rem;background:linear-gradient(135deg,#5b8cff,#7c4dff);top:150px;left:120px;animation-delay:-4s}
+.b4{width:80px;height:80px;font-size:2rem;background:linear-gradient(135deg,#a78bfa,#38bdf8);bottom:0;right:50px;animation-delay:-1s}
+.b5{width:70px;height:70px;font-size:1.7rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);bottom:20px;left:10px;animation-delay:-3s}
+/* about */
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.ico{font-size:2rem;margin-bottom:8px}
+.card h3{margin-bottom:6px;font-size:1.1rem}
+.card p{color:var(--muted);font-size:.95rem}
+/* categories */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.tab{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 18px;font-weight:500;transition:all .25s}
+.tab:hover{border-color:var(--purple)}
+.tab.on{background:linear-gradient(135deg,var(--purple),#5b8cff);color:#fff;border-color:transparent}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel h3{font-size:1.5rem;margin-bottom:8px}
+.trick{background:rgba(124,77,255,.1);border-left:4px solid var(--purple);padding:14px 16px;border-radius:12px;margin:12px 0;font-size:.95rem}
+.ex{background:var(--navy);color:#fff;border-radius:18px;padding:22px;font-size:1.05rem}
+.ex b{color:var(--sky)}
+/* practice */
+.q{font-size:clamp(2rem,6vw,3rem);font-weight:800;text-align:center;margin:10px 0 18px}
+.ans{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input[type=number],input[type=text],input[type=email],textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none;transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(124,77,255,.18)}
+.ans input{max-width:200px;text-align:center;font-size:1.2rem}
+.fb{min-height:30px;text-align:center;font-weight:600;margin-top:14px}
+.good{color:var(--ok)}.wrong{color:var(--bad)}
+.stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:16px;color:var(--muted)}
+.stats b{color:var(--text);font-size:1.2rem}
+select{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.timer{font-size:2.4rem;font-weight:800;color:var(--purple)}
+.center{text-align:center}
+.big{font-size:2.6rem;font-weight:800}
+/* dashboard */
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--purple));transition:width 1s}
+.num{font-size:2rem;font-weight:800}
+.num small{font-size:.9rem;color:var(--muted);font-weight:500}
+label{font-size:.9rem;font-weight:600;display:block;margin:12px 0 6px}
+footer{background:var(--navy);color:#a8b0d8;text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+@media(max-width:860px){
+.hero .wrap,.panel{grid-template-columns:1fr}
+.art{height:260px}.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}
+.burger{display:block}
+.links{position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:16px;display:none}
+.links.open{display:flex}
+section{padding:60px 0}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav">
+<a class="logo" href="#home">🧠 Mind<span class="grad">Math</span></a>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+<div class="links" id="links">
+<a href="#about">About</a><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#speed">Speed</a><a href="#daily">Daily</a><a href="#progress">Progress</a><a href="#contact">Contact</a>
+</div></div></nav>
+
+<header class="hero" id="home"><div class="wrap">
+<div>
+<h1>Train Your Brain, <span class="grad">Master Mental Math!</span></h1>
+<p>Mental math means solving calculations in your head, without a calculator or paper. With a few smart tricks and a little daily practice, you’ll become faster, sharper and more confident with numbers.</p>
+<div class="row"><a class="btn" href="#learn">Start Learning</a><a class="btn ghost" href="#speed">Take a Challenge</a></div>
+</div>
+<div class="art" aria-hidden="true">
+<div class="bubble b1">+</div><div class="bubble b2">×</div><div class="bubble b3">π</div><div class="bubble b4">√</div><div class="bubble b5">%</div>
+</div></div></header>
+
+<section id="about"><div class="wrap">
+<span class="tag">About Mental Math</span>
+<h2>Calculate with your mind, not your phone</h2>
+<p class="sub">Mental math is the skill of doing arithmetic in your head by using number sense, patterns and shortcuts. It’s like a workout for your brain, and the benefits show up in school and everyday life.</p>
+<div class="grid g4">
+<div class="card reveal"><div class="ico">⚡</div><h3>Faster Calculations</h3><p>Solve everyday sums in seconds, from shopping bills to exam questions.</p></div>
+<div class="card reveal"><div class="ico">🎯</div><h3>Better Concentration</h3><p>Holding numbers in mind trains your focus and attention.</p></div>
+<div class="card reveal"><div class="ico">🧩</div><h3>Improved Memory</h3><p>Working memory grows stronger each time you track several steps at once.</p></div>
+<div class="card reveal"><div class="ico">💪</div><h3>More Confidence</h3><p>Knowing you can work it out yourself makes maths feel far less scary.</p></div>
+</div></div></section>
+
+<section id="learn" style="background:rgba(124,77,255,.06)"><div class="wrap">
+<span class="tag">Learning Categories</span>
+<h2>Pick a topic and learn the trick</h2>
+<p class="sub">Choose a category to see how it works, then jump straight into practice.</p>
+<div class="tabs" id="tabs"></div>
+<div class="card panel" id="panel"></div>
+</div></section>
+
+<section id="practice"><div class="wrap">
+<span class="tag">Practice Zone</span>
+<h2>Practice at your own pace</h2>
+<p class="sub">No timer here. Choose a topic, answer, and learn from every question.</p>
+<div class="card">
+<div class="top"><label for="ptype" style="margin:0">Topic</label>
+<select id="ptype"></select></div>
+<div class="q" id="pq">–</div>
+<div class="ans"><input type="number" id="pin" placeholder="Your answer" inputmode="numeric"><button class="btn" id="pcheck">Check</button><button class="btn alt" id="pnext">Try Another</button></div>
+<div class="fb" id="pfb" aria-live="polite"></div>
+<div class="stats"><span>Questions <b id="pn">0</b></span><span>Correct <b id="pc">0</b></span><span>Accuracy <b id="pa">0%</b></span><span>Score <b id="ps">0</b></span></div>
+</div></div></section>
+
+<section id="speed" style="background:rgba(127,212,255,.1)"><div class="wrap">
+<span class="tag">Speed Challenge</span>
+<h2>60 seconds. How many can you solve?</h2>
+<p class="sub">Mixed questions, ticking clock. Every correct answer earns 10 points.</p>
+<div class="card center">
+<div id="sstart"><p style="margin-bottom:16px;color:var(--muted)">Ready? The timer begins when you press start.</p><button class="btn" id="sgo">Start Challenge</button></div>
+<div id="splay" hidden>
+<div class="timer" id="stime">60</div>
+<div class="q" id="sq">–</div>
+<div class="ans"><input type="number" id="sin" placeholder="Answer" inputmode="numeric"><button class="btn" id="ssub">Submit</button></div>
+<div class="stats"><span>Answered <b id="sn">0</b></span><span>Correct <b id="sc">0</b></span></div>
+</div>
+<div id="send" hidden>
+<h3 style="margin-bottom:8px">⏱️ Time’s up!</h3>
+<div class="big grad" id="sscore">0</div>
+<div class="stats"><span>Total questions <b id="sn2">0</b></span><span>Correct <b id="sc2">0</b></span><span>Accuracy <b id="sa2">0%</b></span></div>
+<p id="sbest" style="margin:14px 0;color:var(--muted)"></p>
+<button class="btn" id="sagain">Play Again</button>
+</div></div></div></section>
+
+<section id="daily"><div class="wrap">
+<span class="tag">Daily Brain Challenge</span>
+<h2>A new puzzle every day</h2>
+<p class="sub">One tricky question a day keeps your mind in shape. Stuck? Take a hint.</p>
+<div class="card center">
+<div class="q" id="dq" style="font-size:clamp(1.3rem,4vw,2rem)">–</div>
+<div class="ans"><input type="number" id="din" placeholder="Your answer" inputmode="numeric"><button class="btn" id="dchk">Check</button></div>
+<div class="ans" style="margin-top:12px"><button class="btn alt" id="dhint">💡 Show Hint</button><button class="btn alt" id="dans">👀 Reveal Answer</button></div>
+<div class="fb" id="dfb" aria-live="polite"></div>
+</div></div></section>
+
+<section id="progress" style="background:rgba(124,77,255,.06)"><div class="wrap">
+<span class="tag">Progress Dashboard</span>
+<h2>See how far you’ve come</h2>
+<p class="sub">Your stats are saved on this device so you can pick up where you left off.</p>
+<div class="grid g3" style="margin-bottom:20px">
+<div class="card"><p>Completed questions</p><div class="num" id="dn">0</div></div>
+<div class="card"><p>Accuracy</p><div class="num" id="da">0%</div></div>
+<div class="card"><p>Highest speed score</p><div class="num" id="db">0</div></div>
+</div>
+<div class="card">
+<h3>Learning level: <span id="lv" class="grad">Beginner</span></h3>
+<p>Accuracy</p><div class="bar"><i id="bar1"></i></div>
+<p>Questions goal (<span id="goal">0</span>/200)</p><div class="bar"><i id="bar2"></i></div>
+<p>Speed score goal (best / 200)</p><div class="bar"><i id="bar3"></i></div>
+<button class="btn alt" id="reset">Reset Progress</button>
+</div></div></section>
+
+<section id="contact"><div class="wrap" style="max-width:640px">
+<span class="tag">Contact</span>
+<h2>Say hello</h2>
+<p class="sub">Questions, ideas or feedback? Drop us a message.</p>
+<form class="card" id="cform">
+<label for="cn">Name</label><input type="text" id="cn" required>
+<label for="ce">Email</label><input type="email" id="ce" required>
+<label for="cm">Message</label><textarea id="cm" rows="4" required></textarea>
+<button class="btn" type="submit" style="margin-top:18px">Send Message</button>
+<div class="fb good" id="cfb" aria-live="polite"></div>
+</form></div></section>
+
+<footer>© 2026 MindMath – Train Your Brain. Keep calculating! 🧠</footer>
+
+<script>
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+// ---------- question generator ----------
+const TYPES = {
+  add: 'Addition', sub: 'Subtraction', mul: 'Multiplication', div: 'Division',
+  sq: 'Squares', sqrt: 'Square Roots', pct: 'Percentages', mix: 'Mixed'
+};
+function gen(type) {
+  if (type === 'mix') { const k = Object.keys(TYPES).filter(t => t !== 'mix'); type = k[rnd(0, k.length - 1)]; }
+  let a, b;
+  switch (type) {
+    case 'add': a = rnd(10, 99); b = rnd(10, 99); return { q: a + ' + ' + b, a: a + b };
+    case 'sub': a = rnd(30, 150); b = rnd(10, a - 1); return { q: a + ' − ' + b, a: a - b };
+    case 'mul': a = rnd(2, 15); b = rnd(2, 12); return { q: a + ' × ' + b, a: a * b };
+    case 'div': b = rnd(2, 12); a = b * rnd(2, 15); return { q: a + ' ÷ ' + b, a: a / b };
+    case 'sq': a = rnd(2, 25); return { q: a + '²', a: a * a };
+    case 'sqrt': a = rnd(2, 20); return { q: '√' + a * a, a: a };
+    case 'pct': { const p = [5, 10, 20, 25, 50][rnd(0, 4)]; a = rnd(1, 20) * 20; return { q: p + '% of ' + a, a: p * a / 100 }; }
+  }
+}
+
+// ---------- saved stats ----------
+let stats = { total: 0, correct: 0, best: 0 };
+try { const s = JSON.parse(localStorage.getItem('mindmath')); if (s) stats = s; } catch (e) {}
+function save() { try { localStorage.setItem('mindmath', JSON.stringify(stats)); } catch (e) {} }
+function record(ok) { stats.total++; if (ok) stats.correct++; save(); renderDash(); }
+function renderDash() {
+  const acc = stats.total ? Math.round(stats.correct / stats.total * 100) : 0;
+  $('#dn').textContent = stats.total; $('#da').textContent = acc + '%'; $('#db').textContent = stats.best;
+  $('#bar1').style.width = acc + '%';
+  $('#bar2').style.width = Math.min(100, stats.total / 2) + '%';
+  $('#bar3').style.width = Math.min(100, stats.best / 2) + '%';
+  $('#goal').textContent = Math.min(stats.total, 200);
+  $('#lv').textContent = stats.total >= 150 && acc >= 80 ? 'Mind Master' : stats.total >= 60 ? 'Advanced' : stats.total >= 20 ? 'Intermediate' : 'Beginner';
+}
+
+// ---------- learning categories ----------
+const LESSONS = {
+  add: ['Addition', 'Add the tens first, then the ones, or round up and adjust.', 'Round up: 49 + 36 → 50 + 36 = 86, then subtract 1 = <b>85</b>.'],
+  sub: ['Subtraction', 'Count up from the smaller number to the bigger one, or subtract in chunks.', '82 − 37: add 3 to reach 40, then 42 more = <b>45</b>.'],
+  mul: ['Multiplication', 'Break one number into friendly parts and multiply each part.', '14 × 6 = (10 × 6) + (4 × 6) = 60 + 24 = <b>84</b>.'],
+  div: ['Division', 'Halve and halve again to divide by 4, or think “what times what?”.', '96 ÷ 4: half of 96 is 48, half of 48 is <b>24</b>.'],
+  sq: ['Squares and Square Roots', 'For numbers ending in 5: multiply the tens digit by the next number, then add 25.', '35²: 3 × 4 = 12, then add 25 → <b>1225</b>. And √144 = <b>12</b>.'],
+  pct: ['Percentages', 'Find 10% by moving the decimal point, then build any other percentage from it.', '30% of 80: 10% is 8, so 30% is 8 × 3 = <b>24</b>.'],
+  tricks: ['Mental Math Tricks', 'To multiply by 9, multiply by 10 and subtract the number. To multiply by 11 (two digits), add the digits and place the sum in the middle.', '9 × 17 = 170 − 17 = <b>153</b>. 23 × 11 = 2 (2+3) 3 = <b>253</b>.']
+};
+const tabs = $('#tabs');
+Object.keys(LESSONS).forEach((k, i) => {
+  const b = document.createElement('button');
+  b.className = 'tab' + (i === 0 ? ' on' : ''); b.textContent = LESSONS[k][0].replace(' and Square Roots', ' & Roots');
+  b.onclick = () => { document.querySelectorAll('.tab').forEach(t => t.classList.remove('on')); b.classList.add('on'); showLesson(k); };
+  tabs.appendChild(b);
+});
+function showLesson(k) {
+  const [title, tip, ex] = LESSONS[k];
+  const target = k === 'tricks' ? 'mix' : k === 'sq' ? 'sq' : k;
+  $('#panel').innerHTML = '<div><h3>' + title + '</h3><div class="trick">💡 ' + tip + '</div>' +
+    '<button class="btn" id="lgo">Practice this topic</button></div><div class="ex"><p style="color:#a8b0d8;margin-bottom:6px">Example</p>' + ex + '</div>';
+  $('#lgo').onclick = () => { $('#ptype').value = target; newPractice(); $('#practice').scrollIntoView({ behavior: 'smooth' }); };
+}
+showLesson('add');
+
+// ---------- practice zone ----------
+Object.keys(TYPES).reverse().forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = TYPES[k]; $('#ptype').prepend(o); });
+$('#ptype').value = 'mix';
+let pc = null, pAnswered = false, pS = { n: 0, c: 0 };
+function newPractice() {
+  pc = gen($('#ptype').value); pAnswered = false;
+  $('#pq').textContent = pc.q + ' = ?'; $('#pin').value = ''; $('#pfb').textContent = ''; $('#pin').focus({ preventScroll: true });
+}
+function checkPractice() {
+  if (pAnswered) return;
+  const v = $('#pin').value.trim(); if (v === '') { $('#pfb').className = 'fb'; $('#pfb').textContent = 'Type an answer first.'; return; }
+  pAnswered = true; const ok = Number(v) === pc.a; pS.n++; if (ok) pS.c++; record(ok);
+  const f = $('#pfb'); f.className = 'fb ' + (ok ? 'good' : 'wrong');
+  f.textContent = ok ? '✅ Correct! Great job.' : '❌ Not quite. The answer is ' + pc.a + '.';
+  $('#pn').textContent = pS.n; $('#pc').textContent = pS.c; $('#pa').textContent = Math.round(pS.c / pS.n * 100) + '%'; $('#ps').textContent = pS.c * 10;
+}
+$('#pcheck').onclick = checkPractice; $('#pnext').onclick = newPractice; $('#ptype').onchange = newPractice;
+$('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') pAnswered ? newPractice() : checkPractice(); });
+newPractice();
+
+// ---------- speed challenge ----------
+let sTimer, sLeft, sCur, sN, sC;
+function sNext() { sCur = gen('mix'); $('#sq').textContent = sCur.q + ' = ?'; $('#sin').value = ''; $('#sin').focus({ preventScroll: true }); }
+function sStart() {
+  sN = 0; sC = 0; sLeft = 60;
+  $('#sstart').hidden = true; $('#send').hidden = true; $('#splay').hidden = false;
+  $('#stime').textContent = sLeft; $('#sn').textContent = 0; $('#sc').textContent = 0; sNext();
+  clearInterval(sTimer);
+  sTimer = setInterval(() => { sLeft--; $('#stime').textContent = sLeft; if (sLeft <= 0) sEnd(); }, 1000);
+}
+function sSubmit() {
+  const v = $('#sin').value.trim(); if (v === '' || sLeft <= 0) return;
+  const ok = Number(v) === sCur.a; sN++; if (ok) sC++; record(ok);
+  $('#sn').textContent = sN; $('#sc').textContent = sC; sNext();
+}
+function sEnd() {
+  clearInterval(sTimer);
+  const score = sC * 10; $('#splay').hidden = true; $('#send').hidden = false;
+  $('#sscore').textContent = score + ' pts'; $('#sn2').textContent = sN; $('#sc2').textContent = sC;
+  $('#sa2').textContent = (sN ? Math.round(sC / sN * 100) : 0) + '%';
+  if (score > stats.best) { stats.best = score; save(); renderDash(); $('#sbest').textContent = '🏆 New personal best!'; }
+  else $('#sbest').textContent = 'Your best score: ' + stats.best + ' pts';
+}
+$('#sgo').onclick = sStart; $('#sagain').onclick = sStart; $('#ssub').onclick = sSubmit;
+$('#sin').addEventListener('keydown', e => { if (e.key === 'Enter') sSubmit(); });
+
+// ---------- daily challenge ----------
+const DAILY = [
+  { q: 'What is 15% of 240?', h: '10% is 24. Add half of that (5%).', a: 36 },
+  { q: '47 + 38 + 53 + 62 = ?', h: 'Pair numbers that make round totals: 47 + 53 and 38 + 62.', a: 200 },
+  { q: '25 × 36 = ?', h: '25 is a quarter of 100. Divide 36 by 4, then multiply by 100.', a: 900 },
+  { q: '85² = ?', h: 'Tens digit 8 × 9 = 72, then attach 25.', a: 7225 },
+  { q: '1000 − 387 = ?', h: 'Think 999 − 387, then add 1.', a: 613 },
+  { q: '144 ÷ 12 + 7 × 3 = ?', h: 'Do multiplication and division before adding.', a: 33 },
+  { q: '99 × 14 = ?', h: '100 × 14 minus one 14.', a: 1386 },
+  { q: 'Half of a quarter of 320 = ?', h: 'A quarter of 320 is 80.', a: 40 },
+  { q: '18 × 5 = ?', h: 'Multiply by 10, then halve it.', a: 90 },
+  { q: '√196 = ?', h: 'It lies between 13 and 15, and 196 ends in 6.', a: 14 }
+];
+const today = new Date(); const day = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 864e5);
+const dc = DAILY[day % DAILY.length]; $('#dq').textContent = dc.q;
+$('#dhint').onclick = () => { $('#dfb').className = 'fb'; $('#dfb').textContent = '💡 Hint: ' + dc.h; };
+$('#dans').onclick = () => { $('#dfb').className = 'fb good'; $('#dfb').textContent = '✅ The answer is ' + dc.a + '.'; };
+$('#dchk').onclick = () => {
+  const v = $('#din').value.trim(); const f = $('#dfb'); if (v === '') { f.className = 'fb'; f.textContent = 'Type an answer first.'; return; }
+  const ok = Number(v) === dc.a; f.className = 'fb ' + (ok ? 'good' : 'wrong'); f.textContent = ok ? '🎉 Correct! See you tomorrow.' : '❌ Not yet. Try again or take the hint.';
+};
+
+// ---------- dashboard, contact, nav ----------
+$('#reset').onclick = () => { stats = { total: 0, correct: 0, best: 0 }; save(); renderDash(); };
+$('#cform').addEventListener('submit', e => {
+  e.preventDefault(); $('#cfb').textContent = 'Thanks, ' + $('#cn').value.trim() + '! Your message is ready. (This demo doesn’t send real emails.)'; e.target.reset();
+});
+$('#burger').onclick = () => $('#links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a => a.onclick = () => $('#links').classList.remove('open'));
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+renderDash();
+</script>
+</body>
+</html>
